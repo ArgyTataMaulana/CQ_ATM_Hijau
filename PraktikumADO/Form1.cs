@@ -76,3 +76,15 @@ namespace PraktikumADO
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
     }
+
+        private void btnHitungMK_Click(object sender, EventArgs e)
+        {
+            try
+            { 
+            
+            }
+            catch (Exception ex)
+            {
+                
+            }
+        }
