@@ -19,7 +19,7 @@ namespace PraktikumADO
 
         private void Koneksi()
         {
-            conn = new MySqlConnection("Server=127.0.0.1; database=DBAkademiADO; UID=root; Password=Satoru12345;");
+            conn = new MySqlConnection("Server=127.0.0.1; database=DBAkademikADO; UID=root; Password=Satoru12345;");
         }
         public Form1()
         {
@@ -28,7 +28,7 @@ namespace PraktikumADO
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-            try 
+            try
             {
                 Koneksi();
                 conn.Open();
@@ -58,7 +58,7 @@ namespace PraktikumADO
         {
             try
             {
-                Koneksi(); 
+                Koneksi();
                 conn.Open();
 
                 MessageBox.Show("Koneksi ke Database Berhasil", "Informasi", MessageBoxButtons.OK,
@@ -72,7 +72,7 @@ namespace PraktikumADO
                 MessageBox.Show("Koneksi Gagal: " + ex.Message, "Peringatan",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
-    }
+        }
 
         private void btnHitungMhs_Click(object sender, EventArgs e)
         {
@@ -90,13 +90,13 @@ namespace PraktikumADO
                 txtHasil.Text = jumlah.ToString();
 
                 conn.Close();
-            } 
+            }
             catch (Exception ex)
             {
                 MessageBox.Show("Error: " + ex.Message, "Peringatan",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
-    }
+        }
 
         private void btnHitungMK_Click(object sender, EventArgs e)
         {
@@ -150,7 +150,7 @@ namespace PraktikumADO
                 Koneksi();
                 conn.Open();
 
-                
+
                 string query = "UPDATE MataKuliah SET SKS = 4 WHERE KodeMK = 'IF210101'";
                 cmd = new MySqlCommand(query, conn);
 
@@ -167,7 +167,7 @@ namespace PraktikumADO
 
         private void btnInsertProdi_Click(object sender, EventArgs e)
         {
-            try 
+            try
             {
                 Koneksi();
                 conn.Open();
@@ -189,3 +189,5 @@ namespace PraktikumADO
                 MessageBox.Show("Gagal Insert: " + ex.Message, "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
+    }
+}
