@@ -78,6 +78,9 @@ namespace PraktikumADO
         {
             try
             {
+                Koneksi();
+                conn.Open();
+
                 string query = "select count(*) from Mahasiswa";
 
                 cmd = new MySqlCommand(query, conn);
