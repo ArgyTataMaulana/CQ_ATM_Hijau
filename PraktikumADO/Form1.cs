@@ -80,11 +80,23 @@ namespace PraktikumADO
         private void btnHitungMK_Click(object sender, EventArgs e)
         {
             try
-            { 
-            
+            {
+                Koneksi();
+                conn.Open();
+
+                string query = "SELECT COUNT(*) FROM MataKuliah";
+
+                cmd = new MySqlCommand(query, conn);
+
+                int jumlah = Convert.ToInt32(cmd.ExecuteScalar());
+
+                txtHasil.Text = jumlah.ToString();
+
+                conn.Close();
             }
             catch (Exception ex)
             {
-                
+                MessageBox.Show("Error: " + ex.Message, "Peringatan",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
