@@ -166,7 +166,20 @@ namespace PraktikumADO
         {
             try 
             {
-            
+                Koneksi();
+                conn.Open();
+
+                string query = "INSERT INTO ProgramStudi (KodeProdi, NamaProdi) VALUES ('MI01','Manajemen Informatika')";
+                cmd = new MySqlCommand(query, conn);
+
+                int hasil = cmd.ExecuteNonQuery();
+
+                if (hasil > 0)
+                {
+                    MessageBox.Show("Latihan 3: Data Prodi Baru Berhasil Ditambahkan!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+
+                conn.Close();
             }
             catch (Exception ex)
             {
