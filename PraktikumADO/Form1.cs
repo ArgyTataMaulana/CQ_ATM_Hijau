@@ -118,3 +118,46 @@ namespace PraktikumADO
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
+
+        private void btnHitungDosen_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Koneksi();
+                conn.Open();
+
+                string query = "SELECT COUNT(*) FROM Dosen"; // Sesuai Latihan 1 [cite: 126]
+                cmd = new MySqlCommand(query, conn);
+
+                int jumlah = Convert.ToInt32(cmd.ExecuteScalar());
+                txtHasil.Text = jumlah.ToString();
+
+                conn.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error Latihan 1: " + ex.Message);
+            }
+        }
+
+        private void btnUpdateSKS_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Koneksi();
+                conn.Open();
+
+                
+                string query = "UPDATE MataKuliah SET SKS = 4 WHERE KodeMK = 'IF210101'";
+                cmd = new MySqlCommand(query, conn);
+
+                int hasil = cmd.ExecuteNonQuery();
+                MessageBox.Show($"Latihan 2 Berhasil! {hasil} data diperbarui.", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                conn.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error Latihan 2: " + ex.Message);
+            }
+        }
