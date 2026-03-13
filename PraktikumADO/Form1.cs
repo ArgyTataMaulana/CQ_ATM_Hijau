@@ -60,9 +60,19 @@ namespace PraktikumADO
         {
             try
             {
+                string query = "select count(*) from Mahasiswa";
 
-            } catch (Exception ex)
+                cmd = new MySqlCommand(query, conn);
+
+                int jumlah = (int)cmd.ExecuteScalar();
+
+                txtHasil.Text = jumlah.ToString();
+
+                conn.Close();
+            } 
+            catch (Exception ex)
             {
-                
+                MessageBox.Show("Error: " + ex.Message, "Peringatan",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
     }
