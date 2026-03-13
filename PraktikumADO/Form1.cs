@@ -40,10 +40,19 @@ namespace PraktikumADO
         {
             try
             {
+                Koneksi(); 
+                conn.Open();
 
-            }catch (Exception ex)
+                MessageBox.Show("Koneksi ke Database Berhasil", "Informasi", MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                conn.Close();
+
+            }
+            catch (Exception ex)
             {
-               
+                MessageBox.Show("Koneksi Gagal: " + ex.Message, "Peringatan",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
     }
 }
