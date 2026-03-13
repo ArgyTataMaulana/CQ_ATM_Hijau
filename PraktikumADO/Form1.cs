@@ -16,6 +16,11 @@ namespace PraktikumADO
     {
         MySqlConnection conn;
         MySqlCommand cmd;
+
+        private void Koneksi()
+        {
+            conn = new MySqlConnection("Server=127.0.0.1; database=DBAkademiADO; UID=root; Password=Satoru12345;");
+        }
         public Form1()
         {
             InitializeComponent();
