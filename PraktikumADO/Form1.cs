@@ -170,6 +170,6 @@ namespace PraktikumADO
             }
             catch (Exception ex)
             {
-               
+                MessageBox.Show("Gagal Insert: " + ex.Message, "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
