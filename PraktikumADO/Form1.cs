@@ -28,7 +28,14 @@ namespace PraktikumADO
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-
+            try 
+            {
+            
+            }
+            catch (Exception ex)
+            {
+               
+            }
         }
 
         private void Form1_Load(object sender, EventArgs e)
