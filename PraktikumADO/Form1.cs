@@ -16,5 +16,10 @@ namespace PraktikumADO
         {
             InitializeComponent();
         }
+
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
