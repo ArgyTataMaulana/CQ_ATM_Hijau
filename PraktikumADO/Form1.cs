@@ -30,11 +30,22 @@ namespace PraktikumADO
         {
             try 
             {
-            
+                Koneksi();
+                conn.Open();
+
+                string query = "UPDATE Mahasiswa SET Alamat = 'Yogyakarta' WHERE NIM = '123110100001'";
+                cmd = new MySqlCommand(query, conn);
+
+                int hasil = cmd.ExecuteNonQuery();
+                MessageBox.Show("Sip! Jumlah baris terpengaruh: " + hasil, "Update Berhasil",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                conn.Close();
             }
             catch (Exception ex)
             {
-               
+                MessageBox.Show("Error: " + ex.Message, "Peringatan",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
